@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: offline_payment_db
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      # Maps host port 5434 -> container port 5432 to avoid colliding with
+      # any other local Postgres instances on 5432 or 5433.
+      - "${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
