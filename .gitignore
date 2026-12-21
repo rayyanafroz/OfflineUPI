@@ -1,11 +1,17 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
+# Environment & secrets
 .env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local simulated device databases (SQLite)
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor
+.vscode/
