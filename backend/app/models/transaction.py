@@ -51,7 +51,7 @@ class Transaction(Base):
         index=True,
     )
     architecture: Mapped[ArchitectureType] = mapped_column(
-        Enum(ArchitectureType, native_enum=False, length=1),
+        Enum(ArchitectureType, native_enum=False, length=1,values_callable=lambda enum_cls: [e.value for e in enum_cls]),
         nullable=False,
     )
     # Optional reason code when rejected or expired (great for auditability/debugging).
