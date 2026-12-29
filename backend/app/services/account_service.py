@@ -6,6 +6,8 @@ from sqlalchemy.orm import Session
 from backend.app.models.account import Account
 from backend.app.models.user import User
 
+SYSTEM_ACCOUNT_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
+
 
 def create_account(db:Session, name:str,currency: str = "INR",public_key: str | None=None) -> tuple[Account,User]:
     user= User(name=name,public_key=public_key)
@@ -20,6 +22,19 @@ def create_account(db:Session, name:str,currency: str = "INR",public_key: str | 
     db.refresh(account)
 
     return account,user
+
+def ensure_system_account(db:Session) -> None:
+    if db.get(Account,SYSTEM_ACCOUNT_ID) is not None:
+        return
+    
+    user = User(name="system")
+    db.add(user)
+    db.flush()
+
+    account = Account(id=SYSTEM_ACCOUNT_ID,user_id=user.id,balance=0,is_system=True)
+    db.add(account)
+
+    db.commit()
 
 
 def get_account(db:Session,account_id:uuid.UUID) -> tuple[Account,User] | None:
