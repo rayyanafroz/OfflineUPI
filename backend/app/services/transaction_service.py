@@ -24,7 +24,7 @@ def _move(transaction: Transaction, new: TransactionStatus) -> None:
 
 
 def transfer(db: Session, payload: TransferRequest):
-    stmt = select(Account).where(Account.id.in_([payload.payer_account_id,payload.merchant_account_id]))
+    stmt = select(Account).where(Account.id.in_([payload.payer_account_id,payload.payee_account_id]))
     stmt = stmt.order_by(Account.id)
     stmt = stmt.with_for_update()
     accounts = {account.id: account for account in db.scalars(stmt).all()}
@@ -35,18 +35,18 @@ def transfer(db: Session, payload: TransferRequest):
         return db.get(Transaction,payload.id)
         
     payer = accounts.get(payload.payer_account_id)
-    merchant = accounts.get(payload.merchant_account_id)
+    payee = accounts.get(payload.payee_account_id)
 
-    if payer is None or merchant is None:
+    if payer is None or payee is None:
         raise AccountNotFound()
 
-    if payer.currency != merchant.currency:
+    if payer.currency != payee.currency:
         raise CurrencyMismatch()
 
     has_funds = payer.is_system or payer.balance >= payload.amount 
 
     transaction = Transaction(id=payload.id,payer_account_id = payload.payer_account_id,
-    merchant_account_id=payload.merchant_account_id,amount=payload.amount,currency=payer.currency,
+    payee_account_id=payload.payee_account_id,amount=payload.amount,currency=payer.currency,
     architecture=ArchitectureType.LOCAL_WALLET,
     status=TransactionStatus.CREATED,)
 
@@ -57,7 +57,7 @@ def transfer(db: Session, payload: TransferRequest):
     _move(transaction,TransactionStatus.PROCESSING)
     if has_funds:
         payer.balance -= payload.amount
-        merchant.balance += payload.amount
+        payee.balance += payload.amount
         ledger_service.record_transfer(db,transaction)
         _move(transaction,TransactionStatus.CONFIRMED)
     else:

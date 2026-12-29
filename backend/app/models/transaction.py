@@ -39,7 +39,7 @@ class Transaction(Base):
     payer_account_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("accounts.id", ondelete="RESTRICT"), nullable=False, index=True
     )
-    merchant_account_id: Mapped[uuid.UUID] = mapped_column(
+    payee_account_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("accounts.id", ondelete="RESTRICT"), nullable=False, index=True
     )
     amount: Mapped[int] = mapped_column(BigInteger, nullable=False)
@@ -72,7 +72,7 @@ class Transaction(Base):
     __table_args__ = (
         CheckConstraint("amount > 0", name="ck_transactions_amount_positive"),
         CheckConstraint(
-            "payer_account_id <> merchant_account_id",
+            "payer_account_id <> payee_account_id",
             name="ck_transactions_distinct_accounts",
         ),
     )

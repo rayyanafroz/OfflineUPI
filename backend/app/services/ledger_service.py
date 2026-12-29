@@ -15,7 +15,7 @@ def record_transfer(db:Session,transaction:Transaction):
 
     credit = LedgerEntry(
         transaction_id=transaction.id,
-        account_id=transaction.merchant_account_id,
+        account_id=transaction.payee_account_id,
         entry_type = EntryType.CREDIT,
         amount=transaction.amount,
     )
