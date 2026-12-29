@@ -6,13 +6,15 @@ from backend.app.schemas.transaction import TransferRequest
 
 from backend.app.core.state_machine import assert_transition
 from backend.app.models.transaction import ArchitectureType, Transaction, TransactionStatus
-from backend.app.services import ledger_service
+from backend.app.services import ledger_service,idempotency_service
 
 
 class AccountNotFound(Exception):
     pass
 
 class CurrencyMismatch(Exception):
+    pass
+class IdempotencyConflict(Exception):
     pass
 
 def _move(transaction: Transaction, new: TransactionStatus) -> None:
@@ -26,6 +28,12 @@ def transfer(db: Session, payload: TransferRequest):
     stmt = stmt.order_by(Account.id)
     stmt = stmt.with_for_update()
     accounts = {account.id: account for account in db.scalars(stmt).all()}
+    record = idempotency_service.find_record(db,payload.id)
+    if record is not None:
+        if record.request_hash != idempotency_service.hash_request(payload):
+            raise IdempotencyConflict()
+        return db.get(Transaction,payload.id)
+        
     payer = accounts.get(payload.payer_account_id)
     merchant = accounts.get(payload.merchant_account_id)
 
@@ -55,6 +63,6 @@ def transfer(db: Session, payload: TransferRequest):
     else:
         _move(transaction,TransactionStatus.REJECTED)
         transaction.failure_reason = "insufficient funds"
-
+    idempotency_service.save_record(db,payload,transaction)
     db.commit()
     return transaction
