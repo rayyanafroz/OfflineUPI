@@ -1,5 +1,5 @@
 from enum import StrEnum
-from sqlalchemy import (JSON,BigInteger,CheckConstraint,DateTime,Enum,ForeignKey,Integer
+from sqlalchemy import (JSON,BigInteger,CheckConstraint,UniqueConstraint,DateTime,Enum,ForeignKey,Integer
                         ,String,Uuid,func)
 from sqlalchemy.orm import Mapped,mapped_column
 from backend.app.database.connection import Base
@@ -22,7 +22,10 @@ class LedgerEntry(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True),server_default=func.now(),nullable=False)
     __table_args__=(
     CheckConstraint("amount>0",
-                    name="ck_ledger_entries_amount_positive"),)
+                    name="ck_ledger_entries_amount_positive"),
+
+    UniqueConstraint("transaction_id","entry_type",
+                     name="uq_ledger_entries_transaction_type"))
 
 
 class IdempotencyRecord(Base):
