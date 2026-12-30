@@ -1,11 +1,25 @@
-from enum import StrEnum
-from sqlalchemy import (JSON,BigInteger,CheckConstraint,UniqueConstraint,DateTime,Enum,ForeignKey,Integer
-                        ,String,Uuid,func)
-from sqlalchemy.orm import Mapped,mapped_column
-from backend.app.database.connection import Base
 import uuid
 from datetime import datetime
+from enum import StrEnum
 from typing import Any
+
+from sqlalchemy import (
+    JSON,
+    BigInteger,
+    CheckConstraint,
+    DateTime,
+    Enum,
+    ForeignKey,
+    Integer,
+    String,
+    UniqueConstraint,
+    Uuid,
+    func,
+)
+from sqlalchemy.orm import Mapped, mapped_column
+
+from backend.app.database.connection import Base
+
 
 class EntryType(StrEnum):
     DEBIT ="DEBIT"

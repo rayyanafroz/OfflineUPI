@@ -1,10 +1,10 @@
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine,make_url
+from sqlalchemy import create_engine, make_url
 from sqlalchemy.orm import sessionmaker
 
 from backend.app.core.config import settings
-from backend.app.database.connection import Base,get_db
+from backend.app.database.connection import Base, get_db
 from backend.app.main import app
 
 test_url = make_url(settings.database_url).set(database="offline_payment_test")

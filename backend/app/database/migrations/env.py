@@ -1,11 +1,9 @@
 from logging.config import fileConfig
 
-from sqlalchemy import engine_from_config
-from sqlalchemy import pool
-
 from alembic import context
+from sqlalchemy import engine_from_config, pool
 
-from backend.app import models #accesses every table on Base
+from backend.app import models  #noqa: F401
 from backend.app.core.config import settings
 from backend.app.database.connection import Base
 

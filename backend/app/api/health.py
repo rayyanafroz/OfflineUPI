@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy import text
-from sqlalchemy.orm import Session 
+from sqlalchemy.orm import Session
+
 from backend.app.database.connection import get_db
 
 router = APIRouter(tags=["health"])

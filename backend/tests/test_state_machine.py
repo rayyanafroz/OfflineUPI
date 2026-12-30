@@ -1,5 +1,6 @@
 import pytest
-from backend.app.core.state_machine import InvalidTransition,assert_transition
+
+from backend.app.core.state_machine import InvalidTransition, assert_transition
 from backend.app.models.transaction import TransactionStatus
 
 
