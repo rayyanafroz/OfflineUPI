@@ -1,12 +1,12 @@
 import uuid
 
-from backend.app.schemas.transaction import TransferRequest
-from backend.app.services import transaction_service
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app.models.account import Account
 from backend.app.models.user import User
+from backend.app.schemas.transaction import TransferRequest
+from backend.app.services import transaction_service
 
 SYSTEM_ACCOUNT_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
 

@@ -1,5 +1,6 @@
 import uuid
 
+
 def test_transfer_moves_money(client):
     alice = client.post("/accounts",json={"name":"Alice"}).json()["id"]
     bob = client.post("/accounts",json={"name":"Bob"}).json()["id"]

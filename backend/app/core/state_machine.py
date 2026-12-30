@@ -1,6 +1,5 @@
 from backend.app.models.transaction import TransactionStatus
 
-
 ALLOWED_TRANSITIONS: dict[TransactionStatus,set[TransactionStatus]] ={
     TransactionStatus.CREATED:{TransactionStatus.PENDING,TransactionStatus.RECEIVED},
     TransactionStatus.PENDING:{TransactionStatus.RECEIVED,TransactionStatus.EXPIRED},
