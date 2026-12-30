@@ -1,6 +1,6 @@
 # About_the_file
 
-All my decisions will be noted down here along with a brief explanation of what they mean. Also the challenges faced while making the project will be below.
+All my decisions will be noted down here along with a brief explanation of what they mean.
 
 
 # Decisions
