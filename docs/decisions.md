@@ -34,7 +34,7 @@ Without a fixed order, Alice paying Bob while Bob pays Alice could be a deadlock
 
 **Decision:** A payment refused for insufficient funds is stored as `REJECTED`, with its idempotency record.
 
-**Why:** A retry must get the same answer. Otherwise a payment that was refused could succeed later, after money arrives, when the merchant already believes it failed. It also leaves an audit trail.
+**Why:** A retry must get the same answer. Otherwise a payment that was refused could succeed later, after money arrives, when the payee already believes it failed. It also leaves an audit trail.
 
 **Trade-off:** The tables also grow with failed attempts. Paying again needs a new transaction ID.
 
