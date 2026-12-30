@@ -1,8 +1,8 @@
-def test_create_account_starts_with_zero_balance(client):
+def test_new_account_gets_welcome_bonus(client):
     response = client.post("/accounts",json={"name":"Rayyan"})
 
     assert response.status_code == 201
-    assert response.json()["balance"] == 0
+    assert response.json()["balance"] == 100_000
 
 def test_error_account_name_with_only_spaces(client):
     response = client.post("/accounts",json={"name":"  "})

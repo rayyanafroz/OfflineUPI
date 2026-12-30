@@ -1,6 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-
+import uuid
+ 
 from backend.app.models.account import Account
 from backend.app.schemas.transaction import TransferRequest
 
@@ -21,7 +22,9 @@ def _move(transaction: Transaction, new: TransactionStatus) -> None:
     assert_transition(transaction.status, new)
     transaction.status = new
 
-
+def get_transaction(db:Session,transaction_id:uuid.UUID):
+    return db.get(Transaction,transaction_id)
+    
 
 def transfer(db: Session, payload: TransferRequest):
     stmt = select(Account).where(Account.id.in_([payload.payer_account_id,payload.payee_account_id]))
