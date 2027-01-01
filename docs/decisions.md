@@ -1,4 +1,4 @@
-# About_the_file
+# Design decisions
 
 All my decisions will be noted down here along with a brief explanation of what they mean.
 
@@ -12,7 +12,7 @@ All my decisions will be noted down here along with a brief explanation of what 
 **Why:** Without locking them down, two different payments could both see the same balance and spend it.
 Without a fixed order, Alice paying Bob while Bob pays Alice could be a deadlock.
 
-**Trade-OFF** payments that involve the same accounts wait for each other
+**Trade-off** payments that involve the same accounts wait for each other
 
 ## 2) Client creates transaction ID
 

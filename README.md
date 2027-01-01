@@ -6,7 +6,7 @@ This is a learning project. I'm building it by hand, one piece at a time, becaus
 
 ## What works today
 
-The backend (the "bank") is working. The offline part comes next.
+The backend (the "bank") is working. Login comes next, then offline payments.
 
 - Create an account. Each new INR account gets a ₹1,000 welcome balance to play with.
 - Send money from one account to another.
@@ -83,6 +83,7 @@ They check that money moves correctly, that a payment without enough balance is 
 
 | Method | Path | What it does |
 | --- | --- | --- |
+| GET | `/health` | Check the server and database |
 | POST | `/accounts` | Create an account |
 | GET | `/accounts` | List accounts |
 | GET | `/accounts/{id}` | See one account |
