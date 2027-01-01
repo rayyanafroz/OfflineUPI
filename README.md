@@ -77,7 +77,7 @@ Then run:
 uv run pytest
 ```
 
-They check that money moves correctly, that a payment without enough balance is rejected, and that a retry doesn't charge twice.
+They check that money moves correctly, that a payment without enough balance is rejected, that a retry doesn't charge twice, and that two payments sent at the same moment can't spend the same money.
 
 ## Endpoints
 
@@ -92,7 +92,6 @@ They check that money moves correctly, that a payment without enough balance is 
 ## Not done yet
 
 - There is no login, so anyone can send from any account. Don't put this on the public internet yet.
-- Two payments at exactly the same moment are handled by locks, but there is no automated test for it yet.
 
 ## What's next
 

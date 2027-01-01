@@ -59,7 +59,7 @@ Without a fixed order, Alice paying Bob while Bob pays Alice could be a deadlock
 
 - Payers are not authenticated yet, so anyone can send a payment from any account.
 - If the same ID arrives at the same moment with different accounts, the second request currently fails with a database error. No money moves twice, but the reply is not clean.
-- Simultaneous payments are not covered by automated tests yet.
+- The test for simultaneous payments covers two payments from one account. Opposite payments (Alice to Bob while Bob pays Alice) are not tested yet.
 
 
 
